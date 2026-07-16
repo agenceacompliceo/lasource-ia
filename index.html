@@ -1999,17 +1999,48 @@ function lsiaPushLead(lead){
   return id;
 }
 function submitContact(){
-  var prenom=lsiaVal('crPrenom'), nom=lsiaVal('crNom');
-  lsiaPushLead({
-    nom: lsiaVal('crEntreprise')||((prenom+' '+nom).trim()||'Demande recruteur'),
-    contact: (prenom+' '+nom).trim(),
-    email: lsiaVal('crEmail'), tel: lsiaVal('crTel'),
-    source: 'Site — Parler à un conseiller',
-    notes: 'Profil recherché : '+(lsiaVal('crProfil')||'—')+' · '+ (lsiaVal('crMsg')||''),
-    note0: 'Demande conseiller envoyée depuis le site'
-  });
-  document.getElementById('contact-form-content').style.display='none';
-  document.getElementById('contact-suc').style.display='block';
+  var btn=document.querySelector('.contact-submit');
+  var prenom=lsiaVal('crPrenom'), nom=lsiaVal('crNom'),
+      ent=lsiaVal('crEntreprise'), email=lsiaVal('crEmail'),
+      tel=lsiaVal('crTel'), profil=lsiaVal('crProfil'), msg=lsiaVal('crMsg');
+  var fd=new FormData();
+  fd.append('access_key','9bcacb51-7f58-4c59-8a23-c9acd3b0a4e6');
+  fd.append('subject','Nouveau contact recruteur - La Source IA');
+  fd.append('name',(prenom+' '+nom).trim()||'Demande recruteur');
+  fd.append('email',email); fd.append('phone',tel);
+  fd.append('entreprise',ent); fd.append('profil',profil); fd.append('message',msg);
+  var origTxt=btn.textContent;
+  btn.disabled=true; btn.textContent='Envoi…';
+  var prev=document.getElementById('contact-err'); if(prev) prev.remove();
+  fetch('https://api.web3forms.com/submit',{method:'POST',body:fd})
+    .then(function(r){return r.json();})
+    .then(function(data){
+      if(data.success){
+        lsiaPushLead({
+          nom: ent||((prenom+' '+nom).trim()||'Demande recruteur'),
+          contact: (prenom+' '+nom).trim(),
+          email: email, tel: tel,
+          source: 'Site — Parler à un conseiller',
+          notes: 'Profil recherché : '+(profil||'—')+' · '+(msg||''),
+          note0: 'Demande conseiller envoyée depuis le site'
+        });
+        document.getElementById('contact-form-content').style.display='none';
+        document.getElementById('contact-suc').style.display='block';
+      } else {
+        btn.disabled=false; btn.textContent=origTxt;
+        var err=document.createElement('p'); err.id='contact-err';
+        err.style.cssText='color:#c0392b;font-size:13px;margin-top:10px;text-align:center';
+        err.textContent='Une erreur est survenue, veuillez réessayer.';
+        btn.insertAdjacentElement('afterend',err);
+      }
+    })
+    .catch(function(){
+      btn.disabled=false; btn.textContent=origTxt;
+      var err=document.createElement('p'); err.id='contact-err';
+      err.style.cssText='color:#c0392b;font-size:13px;margin-top:10px;text-align:center';
+      err.textContent='Erreur réseau, veuillez réessayer.';
+      btn.insertAdjacentElement('afterend',err);
+    });
 }
 
 /* ════ DASHBOARD RECRUTEUR SECTIONS ════ */
@@ -2083,19 +2114,46 @@ function fmtCard(inp){
   inp.value=v.replace(/(.{4})/g,'$1 ').trim();
 }
 function submitAnnonce(){
+  var btn=document.querySelector('.asub-btn');
   var ent=lsiaVal('aEnt'), titre=lsiaVal('aTitle');
-  lsiaPushLead({
-    nom: ent||'Dépôt d\'annonce',
-    contact: '',
-    email: '', tel: '',
-    source: 'Site — Dépôt d\'annonce',
-    priorite:'haute',
-    notes: 'Annonce à diffuser : '+(titre||'—')+'. À rappeler pour finaliser la diffusion.',
-    note0: 'Dépôt d\'annonce depuis le site — orienter vers un conseiller'
-  });
-  document.getElementById('annonce-form-content').style.display='none';
-  var suc=document.getElementById('annonce-suc');
-  suc.style.display='block'; suc.style.textAlign='center';
+  var fd=new FormData();
+  fd.append('access_key','0b8404d1-f495-46a3-8664-87dbeab09b0c');
+  fd.append('subject','Nouveau dépôt annonce - La Source IA');
+  fd.append('name',ent||'Dépôt d\'annonce');
+  fd.append('entreprise',ent); fd.append('titre_poste',titre);
+  var origHTML=btn.innerHTML;
+  btn.disabled=true; btn.textContent='Envoi…';
+  var prev=document.getElementById('annonce-err'); if(prev) prev.remove();
+  fetch('https://api.web3forms.com/submit',{method:'POST',body:fd})
+    .then(function(r){return r.json();})
+    .then(function(data){
+      if(data.success){
+        lsiaPushLead({
+          nom: ent||'Dépôt d\'annonce',
+          contact: '', email: '', tel: '',
+          source: 'Site — Dépôt d\'annonce',
+          priorite:'haute',
+          notes: 'Annonce à diffuser : '+(titre||'—')+'. À rappeler pour finaliser la diffusion.',
+          note0: 'Dépôt d\'annonce depuis le site — orienter vers un conseiller'
+        });
+        document.getElementById('annonce-form-content').style.display='none';
+        var suc=document.getElementById('annonce-suc');
+        suc.style.display='block'; suc.style.textAlign='center';
+      } else {
+        btn.disabled=false; btn.innerHTML=origHTML;
+        var err=document.createElement('p'); err.id='annonce-err';
+        err.style.cssText='color:#c0392b;font-size:13px;margin-top:10px;text-align:center';
+        err.textContent='Une erreur est survenue, veuillez réessayer.';
+        btn.insertAdjacentElement('afterend',err);
+      }
+    })
+    .catch(function(){
+      btn.disabled=false; btn.innerHTML=origHTML;
+      var err=document.createElement('p'); err.id='annonce-err';
+      err.style.cssText='color:#c0392b;font-size:13px;margin-top:10px;text-align:center';
+      err.textContent='Erreur réseau, veuillez réessayer.';
+      btn.insertAdjacentElement('afterend',err);
+    });
 }
 
 /* ════ BOOST MODAL ════ */
