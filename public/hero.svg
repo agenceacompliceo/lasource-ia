@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <!-- Base atmosphere -->
+    <radialGradient id="bg-center" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#2E2010"/>
+      <stop offset="45%" stop-color="#1E2120"/>
+      <stop offset="100%" stop-color="#111413"/>
+    </radialGradient>
+
+    <!-- Orange glow for key nodes -->
+    <radialGradient id="glow-orange" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EE6C29" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#EE6C29" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#EE6C29" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Moonstone glow for secondary nodes -->
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7AA6B3" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#7AA6B3" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#7AA6B3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Large warm bloom top-left -->
+    <radialGradient id="bloom-left" cx="15%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#EE6C29" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#EE6C29" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Large cool bloom bottom-right -->
+    <radialGradient id="bloom-right" cx="85%" cy="78%" r="38%">
+      <stop offset="0%" stop-color="#7AA6B3" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#7AA6B3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle center bloom -->
+    <radialGradient id="bloom-mid" cx="50%" cy="42%" r="30%">
+      <stop offset="0%" stop-color="#EE6C29" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#EE6C29" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Node glow filter -->
+    <filter id="blur-s" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="blur-m" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="blur-l" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="blur-xl" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+
+  <!-- ── BACKGROUND ─────────────────────────────────────────── -->
+  <rect width="1920" height="1080" fill="url(#bg-center)"/>
+
+  <!-- Atmosphere blooms -->
+  <rect width="1920" height="1080" fill="url(#bloom-left)"/>
+  <rect width="1920" height="1080" fill="url(#bloom-right)"/>
+  <rect width="1920" height="1080" fill="url(#bloom-mid)"/>
+
+  <!-- ── GRID (very subtle) ─────────────────────────────────── -->
+  <g opacity="0.06">
+    <!-- Horizontal lines -->
+    <line x1="0" y1="135" x2="1920" y2="135" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="0" y1="270" x2="1920" y2="270" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="0" y1="405" x2="1920" y2="405" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="0" y1="540" x2="1920" y2="540" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="0" y1="675" x2="1920" y2="675" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="0" y1="810" x2="1920" y2="810" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="0" y1="945" x2="1920" y2="945" stroke="#EE6C29" stroke-width="0.5"/>
+    <!-- Vertical lines -->
+    <line x1="192" y1="0" x2="192" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="384" y1="0" x2="384" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="576" y1="0" x2="576" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="768" y1="0" x2="768" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="960" y1="0" x2="960" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="1152" y1="0" x2="1152" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="1344" y1="0" x2="1344" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="1536" y1="0" x2="1536" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+    <line x1="1728" y1="0" x2="1728" y2="1080" stroke="#EE6C29" stroke-width="0.5"/>
+  </g>
+
+  <!-- ── NETWORK CONNECTIONS (edges) ───────────────────────── -->
+  <g stroke="#EE6C29" stroke-width="1" fill="none" opacity="0.22">
+    <!-- Left cluster connections -->
+    <line x1="180" y1="220" x2="340" y2="380"/>
+    <line x1="180" y1="220" x2="420" y2="160"/>
+    <line x1="340" y1="380" x2="520" y2="310"/>
+    <line x1="420" y1="160" x2="620" y2="240"/>
+    <line x1="340" y1="380" x2="480" y2="530"/>
+    <line x1="520" y1="310" x2="620" y2="240"/>
+    <line x1="80" y1="480" x2="340" y2="380"/>
+    <line x1="80" y1="480" x2="180" y2="650"/>
+    <line x1="180" y1="650" x2="340" y2="580"/>
+    <line x1="340" y1="580" x2="480" y2="530"/>
+    <line x1="480" y1="530" x2="620" y2="600"/>
+  </g>
+
+  <g stroke="#7AA6B3" stroke-width="1" fill="none" opacity="0.18">
+    <!-- Right cluster connections -->
+    <line x1="1740" y1="200" x2="1560" y2="340"/>
+    <line x1="1740" y1="200" x2="1620" y2="90"/>
+    <line x1="1560" y1="340" x2="1400" y2="280"/>
+    <line x1="1560" y1="340" x2="1460" y2="480"/>
+    <line x1="1400" y1="280" x2="1300" y2="380"/>
+    <line x1="1460" y1="480" x2="1300" y2="530"/>
+    <line x1="1300" y1="530" x2="1300" y2="380"/>
+    <line x1="1840" y1="580" x2="1740" y2="440"/>
+    <line x1="1740" y1="440" x2="1560" y2="340"/>
+    <line x1="1740" y1="440" x2="1600" y2="560"/>
+    <line x1="1600" y1="560" x2="1460" y2="480"/>
+    <line x1="1460" y1="480" x2="1560" y2="700"/>
+    <line x1="1560" y1="700" x2="1680" y2="760"/>
+  </g>
+
+  <!-- Mid network (orange) -->
+  <g stroke="#EE6C29" stroke-width="0.8" fill="none" opacity="0.14">
+    <line x1="680" y1="180" x2="860" y2="260"/>
+    <line x1="860" y1="260" x2="960" y2="160"/>
+    <line x1="860" y1="260" x2="1000" y2="360"/>
+    <line x1="1000" y1="360" x2="1140" y2="280"/>
+    <line x1="1140" y1="280" x2="1260" y2="380"/>
+    <line x1="700" y1="760" x2="880" y2="840"/>
+    <line x1="880" y1="840" x2="1020" y2="760"/>
+    <line x1="1020" y1="760" x2="1180" y2="820"/>
+    <line x1="1180" y1="820" x2="1280" y2="700"/>
+  </g>
+
+  <!-- Long cross-connections (faint) -->
+  <g stroke="#7AA6B3" stroke-width="0.6" fill="none" opacity="0.09">
+    <line x1="620" y1="240" x2="1300" y2="380"/>
+    <line x1="620" y1="600" x2="1300" y2="530"/>
+    <line x1="480" y1="530" x2="1140" y2="280"/>
+    <line x1="860" y1="260" x2="1560" y2="340"/>
+  </g>
+
+  <!-- ── NODE GLOWS (blurred halos) ────────────────────────── -->
+  <!-- Orange halos -->
+  <circle cx="180" cy="220" r="40" fill="#EE6C29" opacity="0.15" filter="url(#blur-m)"/>
+  <circle cx="340" cy="380" r="30" fill="#EE6C29" opacity="0.14" filter="url(#blur-m)"/>
+  <circle cx="620" cy="240" r="24" fill="#EE6C29" opacity="0.12" filter="url(#blur-s)"/>
+  <circle cx="480" cy="530" r="28" fill="#EE6C29" opacity="0.12" filter="url(#blur-m)"/>
+  <circle cx="860" cy="260" r="22" fill="#EE6C29" opacity="0.10" filter="url(#blur-s)"/>
+  <circle cx="1000" cy="360" r="18" fill="#EE6C29" opacity="0.10" filter="url(#blur-s)"/>
+
+  <!-- Teal halos -->
+  <circle cx="1740" cy="200" r="36" fill="#7AA6B3" opacity="0.14" filter="url(#blur-m)"/>
+  <circle cx="1560" cy="340" r="28" fill="#7AA6B3" opacity="0.13" filter="url(#blur-m)"/>
+  <circle cx="1300" cy="380" r="22" fill="#7AA6B3" opacity="0.11" filter="url(#blur-s)"/>
+  <circle cx="1460" cy="480" r="26" fill="#7AA6B3" opacity="0.12" filter="url(#blur-m)"/>
+
+  <!-- ── NODES (crisp circles) ─────────────────────────────── -->
+  <!-- Orange nodes – left & center cluster -->
+  <circle cx="180" cy="220" r="6" fill="#EE6C29" opacity="0.9"/>
+  <circle cx="180" cy="220" r="10" fill="none" stroke="#EE6C29" stroke-width="1" opacity="0.4"/>
+
+  <circle cx="420" cy="160" r="4" fill="#EE6C29" opacity="0.8"/>
+  <circle cx="340" cy="380" r="7" fill="#EE6C29" opacity="0.85"/>
+  <circle cx="340" cy="380" r="12" fill="none" stroke="#EE6C29" stroke-width="0.8" opacity="0.3"/>
+
+  <circle cx="520" cy="310" r="4" fill="#EE6C29" opacity="0.7"/>
+  <circle cx="620" cy="240" r="5" fill="#EE6C29" opacity="0.8"/>
+  <circle cx="480" cy="530" r="6" fill="#EE6C29" opacity="0.75"/>
+  <circle cx="80"  cy="480" r="4" fill="#EE6C29" opacity="0.6"/>
+  <circle cx="180" cy="650" r="3" fill="#EE6C29" opacity="0.55"/>
+  <circle cx="340" cy="580" r="4" fill="#EE6C29" opacity="0.6"/>
+  <circle cx="620" cy="600" r="4" fill="#EE6C29" opacity="0.6"/>
+
+  <!-- Mid network nodes -->
+  <circle cx="680"  cy="180" r="3.5" fill="#EE6C29" opacity="0.65"/>
+  <circle cx="860"  cy="260" r="5"   fill="#EE6C29" opacity="0.75"/>
+  <circle cx="960"  cy="160" r="3"   fill="#EE6C29" opacity="0.6"/>
+  <circle cx="1000" cy="360" r="4"   fill="#EE6C29" opacity="0.7"/>
+  <circle cx="1140" cy="280" r="3.5" fill="#EE6C29" opacity="0.65"/>
+  <circle cx="1260" cy="380" r="4"   fill="#EE6C29" opacity="0.65"/>
+
+  <!-- Bottom nodes -->
+  <circle cx="700"  cy="760" r="3.5" fill="#EE6C29" opacity="0.5"/>
+  <circle cx="880"  cy="840" r="4"   fill="#EE6C29" opacity="0.55"/>
+  <circle cx="1020" cy="760" r="3.5" fill="#EE6C29" opacity="0.5"/>
+  <circle cx="1180" cy="820" r="4"   fill="#EE6C29" opacity="0.5"/>
+  <circle cx="1280" cy="700" r="4"   fill="#EE6C29" opacity="0.55"/>
+
+  <!-- Teal/Moonstone nodes – right cluster -->
+  <circle cx="1740" cy="200" r="7"   fill="#7AA6B3" opacity="0.88"/>
+  <circle cx="1740" cy="200" r="12"  fill="none" stroke="#7AA6B3" stroke-width="1" opacity="0.35"/>
+  <circle cx="1620" cy="90"  r="4"   fill="#7AA6B3" opacity="0.75"/>
+  <circle cx="1560" cy="340" r="6"   fill="#7AA6B3" opacity="0.82"/>
+  <circle cx="1560" cy="340" r="10"  fill="none" stroke="#7AA6B3" stroke-width="0.8" opacity="0.3"/>
+  <circle cx="1400" cy="280" r="4.5" fill="#7AA6B3" opacity="0.72"/>
+  <circle cx="1460" cy="480" r="5.5" fill="#7AA6B3" opacity="0.78"/>
+  <circle cx="1300" cy="380" r="4"   fill="#7AA6B3" opacity="0.68"/>
+  <circle cx="1300" cy="530" r="4"   fill="#7AA6B3" opacity="0.65"/>
+  <circle cx="1840" cy="580" r="3.5" fill="#7AA6B3" opacity="0.6"/>
+  <circle cx="1740" cy="440" r="5"   fill="#7AA6B3" opacity="0.72"/>
+  <circle cx="1600" cy="560" r="4"   fill="#7AA6B3" opacity="0.65"/>
+  <circle cx="1560" cy="700" r="3.5" fill="#7AA6B3" opacity="0.58"/>
+  <circle cx="1680" cy="760" r="3"   fill="#7AA6B3" opacity="0.52"/>
+
+  <!-- ── PROFILE SILHOUETTES (abstract recruitment theme) ──── -->
+  <!-- Person silhouette left — built from circles/paths, no emoji -->
+  <g opacity="0.07" fill="#EE6C29">
+    <!-- Head -->
+    <circle cx="280" cy="490" r="28"/>
+    <!-- Body suggestion -->
+    <ellipse cx="280" cy="580" rx="40" ry="52"/>
+  </g>
+  <g opacity="0.07" fill="#7AA6B3">
+    <!-- Second profile right side -->
+    <circle cx="1620" cy="620" r="24"/>
+    <ellipse cx="1620" cy="700" rx="34" ry="44"/>
+  </g>
+
+  <!-- ── ACCENT LINES (diagonal energy) ───────────────────── -->
+  <g stroke="#EE6C29" stroke-width="0.6" opacity="0.08">
+    <line x1="0" y1="0" x2="400" y2="1080"/>
+    <line x1="200" y1="0" x2="600" y2="1080"/>
+  </g>
+  <g stroke="#7AA6B3" stroke-width="0.6" opacity="0.06">
+    <line x1="1520" y1="0" x2="1920" y2="800"/>
+    <line x1="1720" y1="0" x2="1920" y2="480"/>
+  </g>
+
+  <!-- ── LARGE AMBIENT GLOW BLOBS ──────────────────────────── -->
+  <circle cx="240"  cy="300"  r="200" fill="#EE6C29" opacity="0.06" filter="url(#blur-xl)"/>
+  <circle cx="1680" cy="280"  r="180" fill="#7AA6B3" opacity="0.06" filter="url(#blur-xl)"/>
+  <circle cx="960"  cy="540"  r="160" fill="#EE6C29" opacity="0.03" filter="url(#blur-xl)"/>
+  <circle cx="1600" cy="780"  r="140" fill="#7AA6B3" opacity="0.05" filter="url(#blur-xl)"/>
+</svg>
