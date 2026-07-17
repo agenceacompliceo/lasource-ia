@@ -48,14 +48,16 @@ const config: Config = {
       backgroundImage: {
         'hero-radial':   'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(238,108,41,.12) 0%, transparent 60%)',
         'hero-radial-2': 'radial-gradient(ellipse 40% 60% at 20% 60%, rgba(122,166,179,.1) 0%, transparent 55%)',
+        'hero-svg':      "url('/hero.svg')",
         'formation-a':   'linear-gradient(135deg, #EE6C29 0%, #D2551B 100%)',
         'formation-b':   'linear-gradient(135deg, #7AA6B3 0%, #5E8893 100%)',
         'formation-c':   'linear-gradient(135deg, #E0992B 0%, #C87A12 100%)',
         'orange-text':   'linear-gradient(135deg, #EE6C29, #E0992B)',
       },
       animation: {
-        shimmer: 'shimmer 1.8s infinite',
-        'fade-up': 'fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) forwards',
+        shimmer:  'shimmer 1.8s infinite',
+        'fade-up':'fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) forwards',
+        marquee:  'marquee 30s linear infinite',
       },
       keyframes: {
         shimmer: {
@@ -65,6 +67,10 @@ const config: Config = {
         fadeUp: {
           '0%':   { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        marquee: {
+          '0%':   { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
     },
