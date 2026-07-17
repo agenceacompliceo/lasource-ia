@@ -18,8 +18,8 @@ const config: Config = {
       surface: colors.surface,
     },
     fontFamily: {
-      sans: [...typography.fontFamily.sans] as string[],
-      display: [...typography.fontFamily.display] as string[],
+      sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
+      display: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
     },
     fontSize: typography.fontSize,
     fontWeight: typography.fontWeight,

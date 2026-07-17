@@ -40,6 +40,10 @@ const buttonVariants = cva(
           'bg-moonstone text-white rounded-full',
           'hover:bg-moonstone-dark hover:shadow-moonstone hover:-translate-y-px',
         ],
+        'ghost-light': [
+          'bg-white/10 text-white border border-white/20 rounded-full',
+          'hover:bg-white/20 hover:-translate-y-px active:translate-y-0',
+        ],
         link: [
           'bg-transparent text-orange underline-offset-4 p-0 h-auto',
           'hover:underline',
