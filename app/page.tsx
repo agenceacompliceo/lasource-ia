@@ -1,98 +1,84 @@
 import Link from 'next/link';
 import {
-  CheckCircle2, Users, ShieldCheck, BadgeCheck, Video, Clock,
-  Layers, Star, Target, Search as SearchIcon, Brain, Lightbulb,
-  Check, XCircle, HeartHandshake, ArrowRight, MapPin, Briefcase,
+  CheckCircle2, XCircle, ArrowRight, MapPin, Briefcase, Check,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Section } from '@/components/blocks/section';
-import { TalentCard } from '@/components/blocks/talent-card';
-import { StatsGrid } from '@/components/blocks/stats-grid';
-import { HeroSearch } from '@/components/blocks/hero-search';
 import { PROFILS } from '@/data/candidats';
 import { cn } from '@/lib/utils';
 
 // ── Static data ────────────────────────────────────────────────────────────
 
-const TICKER = [
-  'Prompt Engineer Senior · Paris',
-  'AI Content Manager · Remote',
-  'AI Automation Specialist · Lyon',
-  'Data Analyst IA · Bordeaux',
-  'Chaque candidat validé par un expert IA',
+const CLIENTS = ['BNP Paribas', 'Engie', 'SNCF', 'Decathlon', 'Publicis', 'Sopra Steria'];
+
+const STEPS = [
+  {
+    n: '01',
+    title: 'Brief en 20 minutes',
+    desc: 'On comprend votre besoin. Pas un formulaire — un échange humain avec un expert IA dédié.',
+  },
+  {
+    n: '02',
+    title: '3 à 5 profils validés',
+    desc: 'Test technique noté, entretien visio réalisé, références contrôlées. Vous ne voyez que les meilleurs.',
+  },
+  {
+    n: '03',
+    title: 'Premier entretien sous 48h',
+    desc: 'Pendant que vos concurrents trient des CV, vous rencontrez déjà votre futur expert.',
+  },
 ];
 
-type Accent = 'orange' | 'moonstone' | 'gold' | 'rose';
-
-const WHY_ITEMS: {
-  icon: React.ComponentType<{ className?: string }>;
-  accent: Accent;
-  title: string;
-  desc: string;
-}[] = [
-  { icon: CheckCircle2, accent: 'orange',    title: 'Tests techniques IA réels',           desc: 'Pas une case à cocher. Un vrai test noté par des experts IA.' },
-  { icon: Users,        accent: 'moonstone', title: 'Entretien humain obligatoire',         desc: 'Compétences, personnalité, motivation vérifiées en visio avant mise en relation.' },
-  { icon: ShieldCheck,  accent: 'gold',      title: 'Zéro CV gonflé',                       desc: "Certifications et expériences contrôlées. Ce que vous lisez, c'est la réalité." },
-  { icon: BadgeCheck,   accent: 'orange',    title: 'Certification Déclic IA',              desc: "Le seul label IA reconnu en France. Une formation intensive, un jury d'experts." },
-  { icon: Video,        accent: 'rose',      title: 'Vidéo de présentation',                desc: 'Certains candidats proposent une vidéo 90s. Optionnelle mais souvent décisive.' },
-  { icon: Clock,        accent: 'moonstone', title: 'Du besoin au premier entretien en 48h', desc: 'Le temps que vous triez, vos concurrents signaient déjà. Avec nous, vous signez.' },
-  { icon: Layers,       accent: 'orange',    title: "100% dédié à l'IA",                   desc: "Ce n'est pas une catégorie de plus. C'est tout ce qu'on fait, depuis le premier jour." },
-  { icon: Star,         accent: 'gold',      title: "La qualité qui s'impose",              desc: "850 talents d'exception valent infiniment mieux que 50 000 profils au hasard." },
+const DIFF_L = [
+  { label: 'Plateformes généralistes', text: "Des milliers de CV non vérifiés — vos RH évaluent des compétences IA qu'ils ne maîtrisent pas." },
+  { label: 'Plateformes généralistes', text: "Des semaines de tri, des douzaines d'entretiens pour rien, un candidat qui part à 3 mois." },
 ];
 
-const ENTREPRISE_ITEMS = [
-  "L'IA, c'est notre métier. Pas celui de vos RH.",
-  'CDI, CDD, Freelance — le bon profil au bon moment',
-  'Chaque candidat testé et entretenu avant vous',
-  'Réduisez votre temps de recrutement de 80 %',
-  'Un conseiller dédié vous répond sous 24h',
-];
-
-const CANDIDAT_ITEMS = [
-  "Visibilité auprès d'entreprises qui comprennent l'IA",
-  "Une évaluation qui prouve vos vraies compétences",
-  'Certification Déclic IA pour vous démarquer',
-  'Vidéo de présentation — optionnelle, souvent décisive',
-  'La référence IA en France — soyez-en',
-];
-
-const DIFF_ROWS = [
-  { good: false, label: 'Plateformes généralistes', text: 'Des milliers de CV non vérifiés à trier pendant des semaines' },
-  { good: false, label: 'Plateformes généralistes', text: "Vos RH évaluent des compétences IA qu'ils ne maîtrisent pas" },
-  { good: true,  label: 'La Source IA',             text: '3 à 5 profils validés par nos experts IA, prêts à rencontrer' },
-  { good: true,  label: 'La Source IA',             text: 'Spécialistes IA. Références vérifiées. Entretien visio réalisé.' },
-];
-
-const VALUES_ITEMS: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }[] = [
-  { icon: Target,          title: 'Sélection rigoureuse',    desc: 'Seuls les meilleurs profils' },
-  { icon: SearchIcon,      title: 'Transparence totale',     desc: 'Profils vérifiés, processus clairs' },
-  { icon: Star,            title: 'Qualité avant tout',      desc: '850 talents valent 50 000 CV' },
-  { icon: HeartHandshake,  title: 'Confiance durable',       desc: 'Relations long terme talents/entreprises' },
-  { icon: Brain,           title: 'Expertise IA réelle',     desc: "L'IA de l'intérieur, pas en théorie" },
-  { icon: Lightbulb,       title: 'Recrutement intelligent', desc: 'Moins de temps perdu, plus de valeur' },
+const DIFF_R = [
+  { label: 'La Source IA', text: '3 à 5 profils : testés, rencontrés, vérifiés. Vos experts IA ont déjà fait le travail.' },
+  { label: 'La Source IA', text: 'Un conseiller dédié, 48h entre brief et premier entretien, garantie remplacement incluse.' },
 ];
 
 const JOBS = [
-  { logo: 'BNP',  color: 'bg-orange/10 text-orange',       title: 'Prompt Engineer Senior H/F', company: 'BNP Paribas',    loc: 'Île-de-France', contrat: 'CDI',       salary: '55 000 – 70 000 € / an', daysAgo: 2 },
-  { logo: 'SAAS', color: 'bg-moonstone/10 text-moonstone', title: 'AI Content Manager H/F',     company: 'Startup SaaS',   loc: '100 % Remote',   contrat: 'Freelance', salary: '350 – 450 € / jour',     daysAgo: 1 },
-  { logo: 'CAP',  color: 'bg-jet/10 text-jet',             title: 'AI Automation Specialist H/F', company: 'Cabinet conseil', loc: 'Lyon - 69',    contrat: 'CDD 6 mois', salary: '42 000 – 52 000 € / an', daysAgo: 4 },
+  {
+    initials: 'BNP',
+    title: 'Prompt Engineer Senior H/F',
+    company: 'BNP Paribas',
+    loc: 'Île-de-France',
+    contrat: 'CDI',
+    salary: '55 000 – 70 000 € / an',
+    daysAgo: 2,
+  },
+  {
+    initials: 'SAA',
+    title: 'AI Content Manager H/F',
+    company: 'Startup SaaS',
+    loc: '100 % Remote',
+    contrat: 'Freelance',
+    salary: '350 – 450 € / jour',
+    daysAgo: 1,
+  },
+  {
+    initials: 'CAP',
+    title: 'AI Automation Specialist H/F',
+    company: 'Cabinet conseil',
+    loc: 'Lyon · 69',
+    contrat: 'CDD 6 mois',
+    salary: '42 000 – 52 000 € / an',
+    daysAgo: 4,
+  },
 ];
 
-// ── Accent helpers ────────────────────────────────────────────────────────
-
-const accentText: Record<Accent, string> = {
-  orange:    'text-orange',
-  moonstone: 'text-moonstone',
-  gold:      'text-gold',
-  rose:      'text-rose',
+const INITIALS_COLORS: Record<string, string> = {
+  'S': 'bg-orange/15 text-orange',
+  'M': 'bg-moonstone/15 text-moonstone',
+  'A': 'bg-gold/15 text-gold',
+  'T': 'bg-jet-700 text-white/80',
 };
 
-const accentBg: Record<Accent, string> = {
-  orange:    'bg-orange/10',
-  moonstone: 'bg-moonstone/10',
-  gold:      'bg-gold/10',
-  rose:      'bg-rose/10',
-};
+function getInitialStyle(nom: string) {
+  const first = nom[0];
+  return INITIALS_COLORS[first] ?? 'bg-gray-100 text-gray-500';
+}
 
 // ── Page ──────────────────────────────────────────────────────────────────
 
@@ -101,228 +87,180 @@ export default function Home() {
     <main>
 
       {/* ── HERO ── */}
-      <section className="relative min-h-[620px] md:min-h-[700px] overflow-hidden bg-surface">
-        <div className="absolute inset-0 bg-hero-svg bg-cover bg-center opacity-60" />
-        <div className="absolute inset-0 bg-hero-radial" />
-        <div className="absolute inset-0 bg-hero-radial-2" />
+      <section className="bg-jet min-h-[680px] flex items-center pt-[68px]">
+        <div className="max-w-site mx-auto px-6 py-24 md:py-32 w-full grid grid-cols-1 md:grid-cols-[55fr_45fr] gap-12 md:gap-8 items-center">
 
-        {/* Floating stat cards — desktop only */}
-        <div className="hidden lg:flex absolute left-[3%] top-[32%] flex-col gap-1 bg-white/90 backdrop-blur-sm border border-white/60 rounded-2xl px-5 py-4 shadow-orange min-w-[172px]">
-          <div className="text-xs font-semibold text-gray-400">Talents disponibles</div>
-          <div className="font-display font-black text-3xl text-orange">850+</div>
-        </div>
-        <div className="hidden lg:flex absolute right-[3%] top-[22%] items-center gap-3 bg-white/90 backdrop-blur-sm border border-white/60 rounded-2xl px-4 py-3 shadow-orange">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="w-9 h-9 rounded-full object-cover" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah K." />
+          {/* Left col */}
           <div>
-            <div className="text-sm font-semibold text-jet">Sarah K.</div>
-            <div className="text-xs text-gray-400">Prompt Engineer · validé</div>
-          </div>
-        </div>
-        <div className="hidden lg:flex absolute left-[5%] bottom-[24%] flex-col gap-1 bg-white/90 backdrop-blur-sm border border-white/60 rounded-2xl px-5 py-4 shadow-moonstone min-w-[172px]">
-          <div className="text-xs font-semibold text-gray-400">Missions publiées</div>
-          <div className="font-display font-black text-3xl text-moonstone">1 247</div>
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 max-w-site mx-auto px-6 pt-28 md:pt-36 pb-10">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-orange/8 border border-orange/20 rounded-full px-4 py-2 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange shrink-0" />
-              <span className="text-xs font-bold text-orange tracking-[0.08em] uppercase">
-                La référence IA du recrutement en France
-              </span>
-            </div>
-            <h1 className="font-display font-black text-4xl md:text-[56px] leading-[1.05] tracking-tight text-jet mb-5">
-              Votre prochain expert IA<br />vous attend.<br />
-              <em className="not-italic bg-orange-text bg-clip-text text-transparent">Validé. Testé. Prêt.</em>
-            </h1>
-            <p className="text-base md:text-lg text-gray-500 leading-relaxed mb-8 max-w-xl">
-              Pendant que vos concurrents trient des centaines de CV, vous rencontrez directement les meilleurs. Nos experts IA ont déjà fait le travail.
+            <p className="font-mono text-xs tracking-[0.14em] uppercase text-orange/80 mb-6">
+              La référence française du recrutement IA
             </p>
-            <div className="flex flex-wrap gap-3">
+            <h1 className="font-display font-black text-[clamp(48px,7vw,80px)] leading-[1.02] tracking-[-0.04em] text-white mb-6">
+              Votre prochain<br />
+              expert IA attend.<br />
+              <span className="text-orange">Validé.</span>
+            </h1>
+            <p className="text-white/50 text-[17px] leading-[1.65] mb-10 max-w-[480px]">
+              Nos spécialistes testent, rencontrent et certifient chaque candidat avant vous.
+              Vous rencontrez les meilleurs — c'est tout.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
               <Button variant="primary" size="lg" asChild>
                 <Link href="/contact">Parler à un conseiller</Link>
               </Button>
-              <Button variant="secondary" size="lg" asChild>
-                <Link href="/candidat">Je suis candidat</Link>
-              </Button>
+              <Link
+                href="/candidat"
+                className="text-white/60 text-sm font-medium hover:text-white transition-colors underline underline-offset-4"
+              >
+                Je suis candidat
+              </Link>
             </div>
           </div>
-        </div>
 
-        {/* Search bar */}
-        <div className="relative z-10 max-w-site mx-auto px-6 pb-16 md:pb-20">
-          <HeroSearch />
+          {/* Right col — mono stat */}
+          <div className="flex flex-col items-start md:items-end gap-2">
+            <span className="font-mono font-bold text-[clamp(80px,12vw,140px)] leading-none text-orange/20 select-none tracking-tighter">
+              48h
+            </span>
+            <p className="font-mono text-xs text-white/30 tracking-[0.08em] uppercase text-right">
+              du brief au premier entretien
+            </p>
+          </div>
+
         </div>
       </section>
 
-      {/* ── TICKER ── */}
-      <div className="overflow-hidden bg-white border-y border-gray-100 py-4">
-        <div className="animate-marquee flex whitespace-nowrap">
-          {[...TICKER, ...TICKER].map((t, i) => (
-            <span key={i} className="inline-flex items-center gap-3 mr-10 text-sm font-medium text-gray-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange shrink-0 opacity-60" />
-              {t}
-            </span>
+      {/* ── PROOF BAR ── */}
+      <div className="bg-[#F6F3EF] border-y border-gray-200">
+        <div className="max-w-site mx-auto px-6 py-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <span className="text-xs font-mono tracking-[0.1em] uppercase text-gray-400">Ils nous font confiance</span>
+          {CLIENTS.map((c) => (
+            <span key={c} className="text-sm font-semibold text-gray-400">{c}</span>
           ))}
         </div>
       </div>
 
-      {/* ── KEY DIFF QUOTE ── */}
-      <section className="max-w-3xl mx-auto px-6 mt-24 text-center">
-        <p className="text-xl md:text-2xl font-semibold text-jet leading-relaxed">
-          Vos RH sont brillants. Évaluer un expert IA, c&apos;est un autre métier.{' '}
-          <em className="not-italic text-orange">Le nôtre.</em>
-          <br />
-          On filtre, on teste, on valide — vous rencontrez les meilleurs.
-        </p>
-        <p className="mt-4 text-sm text-gray-400 max-w-lg mx-auto">
-          Zéro CV à trier. Zéro perte de temps. Uniquement des talents qui valent votre attention.
-        </p>
+      {/* ── PROCESS ── */}
+      <section className="max-w-site mx-auto px-6 py-24">
+        <p className="font-mono text-xs tracking-[0.14em] uppercase text-orange mb-3">Notre process</p>
+        <h2 className="font-display font-black text-[clamp(28px,4vw,42px)] tracking-[-0.03em] text-jet mb-16 max-w-lg leading-tight">
+          Simple. Rapide. Fiable.
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+          {STEPS.map((s) => (
+            <div key={s.n} className="py-8 md:py-0 md:px-10 first:md:pl-0 last:md:pr-0 flex flex-col gap-4">
+              <span className="font-mono font-bold text-[42px] text-orange leading-none">{s.n}</span>
+              <div>
+                <h3 className="font-display font-bold text-[18px] tracking-tight text-jet mb-2">{s.title}</h3>
+                <p className="text-[15px] text-gray-500 leading-[1.65]">{s.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* ── STATS ── */}
-      <Section size="md" className="mt-16">
-        <StatsGrid />
-      </Section>
-
-      {/* ── POURQUOI LA SOURCE IA ── */}
-      <Section
-        eyebrow="Pourquoi La Source IA"
-        title="Moins de candidatures. Bien meilleurs candidats."
-        subtitle="On ne veut pas être le plus grand. On veut être le plus fiable. Chaque talent passe par nos mains avant les vôtres."
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {WHY_ITEMS.map(({ icon: Icon, accent, title, desc }) => (
-            <div
-              key={title}
-              className="bg-white border border-gray-100 rounded-2xl p-5 flex flex-col gap-3 hover:-translate-y-1 hover:shadow-md transition-all duration-200"
-            >
-              <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center shrink-0', accentBg[accent])}>
-                <Icon className={cn('w-5 h-5', accentText[accent])} />
-              </div>
-              <div>
-                <div className="font-semibold text-sm text-jet mb-1 leading-snug">{title}</div>
-                <div className="text-xs text-gray-400 leading-relaxed">{desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
       {/* ── SPLIT: ENTREPRISES / CANDIDATS ── */}
-      <Section size="md">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Entreprises - dark */}
-          <div className="relative bg-jet rounded-3xl p-8 md:p-10 overflow-hidden">
-            <div className="absolute inset-0 bg-hero-radial opacity-30" />
-            <div className="relative z-10">
-              <div className="text-xs font-bold text-orange tracking-[0.12em] uppercase mb-3">Pour les entreprises</div>
-              <h3 className="font-display font-black text-2xl text-white leading-tight mb-2">
-                Arrêtez de chercher.<br />Commencez à choisir.
-              </h3>
-              <ul className="flex flex-col gap-2.5 mt-5 mb-8">
-                {ENTREPRISE_ITEMS.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-white/70">
-                    <Check className="w-4 h-4 shrink-0 mt-0.5 text-orange" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Button variant="primary" size="md" asChild>
-                <Link href="/contact">Parler à un conseiller</Link>
-              </Button>
-            </div>
-          </div>
+      <section className="grid grid-cols-1 md:grid-cols-2">
 
-          {/* Candidats - light */}
-          <div className="relative bg-white border border-gray-100 rounded-3xl p-8 md:p-10 overflow-hidden">
-            <div className="absolute inset-0 bg-hero-radial-2 opacity-40" />
-            <div className="relative z-10">
-              <div className="text-xs font-bold text-moonstone tracking-[0.12em] uppercase mb-3">Pour les candidats</div>
-              <h3 className="font-display font-black text-2xl text-jet leading-tight mb-2">
-                Vos compétences méritent<br />d&apos;être vues.
-              </h3>
-              <ul className="flex flex-col gap-2.5 mt-5 mb-8">
-                {CANDIDAT_ITEMS.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-gray-500">
-                    <Check className="w-4 h-4 shrink-0 mt-0.5 text-moonstone" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Button variant="moonstone" size="md" asChild>
-                <Link href="/candidat">Mon espace candidat</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* ── NOTRE DIFFÉRENCE ── */}
-      <Section size="md">
-        <div className="relative bg-jet rounded-3xl overflow-hidden p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="absolute inset-0 bg-hero-radial opacity-20" />
-
-          <div className="relative z-10">
-            <div className="text-xs font-bold text-moonstone tracking-[0.12em] uppercase mb-3">Notre différence</div>
-            <h2 className="font-display font-black text-3xl md:text-4xl text-white leading-tight mb-4">
-              Les autres vous noient.<br />Nous, on filtre.
-            </h2>
-            <p className="text-sm text-white/50 leading-relaxed">
-              Vos RH ne peuvent pas devenir experts IA du jour au lendemain. Nous, c&apos;est ce qu&apos;on fait depuis le premier jour. Et on est devenus incontournables pour ça.
-            </p>
-          </div>
-
-          <div className="relative z-10 flex flex-col gap-3">
-            {DIFF_ROWS.map(({ good, label, text }) => (
-              <div
-                key={text}
-                className={cn(
-                  'flex items-start gap-3 rounded-xl p-4 border',
-                  good ? 'bg-orange/10 border-orange/20' : 'bg-white/5 border-white/10'
-                )}
-              >
-                {good
-                  ? <CheckCircle2 className="w-4 h-4 text-orange shrink-0 mt-0.5" />
-                  : <XCircle className="w-4 h-4 text-rose shrink-0 mt-0.5" />
-                }
-                <div>
-                  <div className={cn('text-xs font-bold mb-0.5', good ? 'text-orange' : 'text-gray-400')}>{label}</div>
-                  <div className="text-xs text-white/70 leading-relaxed">{text}</div>
-                </div>
-              </div>
+        {/* Entreprises — jet */}
+        <div className="bg-jet px-8 md:px-14 py-20">
+          <p className="font-mono text-xs tracking-[0.14em] uppercase text-orange mb-4">Pour les entreprises</p>
+          <h3 className="font-display font-black text-[clamp(26px,3vw,36px)] tracking-[-0.03em] text-white leading-tight mb-8">
+            Arrêtez de chercher.<br />Commencez à choisir.
+          </h3>
+          <ul className="flex flex-col gap-4 mb-10">
+            {[
+              "L'IA, c'est notre métier. Pas celui de vos RH.",
+              'CDI, CDD, Freelance — le bon profil au bon moment',
+              'Chaque candidat testé et entretenu avant vous',
+              'Réduisez votre temps de recrutement de 80 %',
+              'Un conseiller dédié vous répond sous 24h',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-[15px] text-white/60 leading-snug">
+                <Check className="w-4 h-4 shrink-0 mt-0.5 text-orange" />
+                {item}
+              </li>
             ))}
+          </ul>
+          <Button variant="primary" size="md" asChild>
+            <Link href="/contact">Parler à un conseiller</Link>
+          </Button>
+        </div>
+
+        {/* Candidats — cream */}
+        <div className="bg-[#F6F3EF] px-8 md:px-14 py-20">
+          <p className="font-mono text-xs tracking-[0.14em] uppercase text-moonstone mb-4">Pour les candidats</p>
+          <h3 className="font-display font-black text-[clamp(26px,3vw,36px)] tracking-[-0.03em] text-jet leading-tight mb-8">
+            Vos compétences méritent<br />d'être vues.
+          </h3>
+          <ul className="flex flex-col gap-4 mb-10">
+            {[
+              "Visibilité auprès d'entreprises qui comprennent l'IA",
+              "Une évaluation qui prouve vos vraies compétences",
+              'Certification Déclic IA pour vous démarquer',
+              'Vidéo de présentation — optionnelle, souvent décisive',
+              'La référence IA en France — soyez-en',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-[15px] text-jet/60 leading-snug">
+                <Check className="w-4 h-4 shrink-0 mt-0.5 text-moonstone" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Button variant="moonstone" size="md" asChild>
+            <Link href="/candidat">Mon espace candidat</Link>
+          </Button>
+        </div>
+
+      </section>
+
+      {/* ── DIFFÉRENCE ── */}
+      <section className="bg-jet">
+        <div className="max-w-site mx-auto px-6 py-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+
+            {/* Left — copy */}
+            <div>
+              <p className="font-mono text-xs tracking-[0.14em] uppercase text-moonstone mb-4">Notre différence</p>
+              <h2 className="font-display font-black text-[clamp(28px,4vw,44px)] tracking-[-0.03em] text-white leading-tight mb-6">
+                Les autres vous noient.<br />Nous, on filtre.
+              </h2>
+              <p className="text-[15px] text-white/40 leading-[1.65] max-w-sm">
+                Vos RH ne peuvent pas devenir experts IA du jour au lendemain.
+                Nous, c'est ce qu'on fait depuis le premier jour.
+              </p>
+            </div>
+
+            {/* Right — table */}
+            <div className="flex flex-col divide-y divide-white/10">
+              {[...DIFF_L.map(d => ({ ...d, good: false })), ...DIFF_R.map(d => ({ ...d, good: true }))].map((row, i) => (
+                <div key={i} className="flex items-start gap-4 py-5 first:pt-0">
+                  {row.good
+                    ? <CheckCircle2 className="w-4 h-4 text-orange shrink-0 mt-0.5" />
+                    : <XCircle className="w-4 h-4 text-rose shrink-0 mt-0.5" />
+                  }
+                  <div>
+                    <div className={cn('font-mono text-[10px] tracking-[0.12em] uppercase mb-1', row.good ? 'text-orange' : 'text-gray-500')}>
+                      {row.label}
+                    </div>
+                    <p className="text-[14px] text-white/60 leading-relaxed">{row.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* ── NOS VALEURS ── */}
-      <Section eyebrow="Nos valeurs" title="Ce en quoi nous croyons.">
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {VALUES_ITEMS.map(({ icon: Icon, title, desc }) => (
-            <div
-              key={title}
-              className="bg-white border border-gray-100 rounded-2xl p-5 text-center hover:-translate-y-1 hover:shadow-md transition-all duration-200"
-            >
-              <div className="w-10 h-10 rounded-xl bg-orange/8 flex items-center justify-center mx-auto mb-3">
-                <Icon className="w-5 h-5 text-orange" />
-              </div>
-              <div className="font-semibold text-sm text-jet mb-1">{title}</div>
-              <div className="text-xs text-gray-400">{desc}</div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ── TALENTS ── */}
-      <Section size="md">
-        <div className="flex items-end justify-between mb-8">
+      {/* ── PROFILS ── */}
+      <section className="max-w-site mx-auto px-6 py-24">
+        <div className="flex items-end justify-between mb-12">
           <div>
-            <div className="text-xs font-bold text-orange tracking-[0.12em] uppercase mb-1">Talents disponibles</div>
-            <h2 className="font-display font-black text-2xl text-jet">Profils évalués et certifiés</h2>
-            <p className="text-sm text-gray-400 mt-1">Testés, rencontrés et validés avant toute mise en relation</p>
+            <p className="font-mono text-xs tracking-[0.14em] uppercase text-orange mb-3">Talents disponibles</p>
+            <h2 className="font-display font-black text-[clamp(24px,3vw,36px)] tracking-[-0.03em] text-jet leading-tight">
+              Profils évalués et certifiés
+            </h2>
           </div>
           <Link
             href="/talents"
@@ -332,79 +270,152 @@ export default function Home() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PROFILS.map((p) => (
-            <TalentCard key={p.nom} profil={p} />
-          ))}
+
+        <div className="flex flex-col divide-y divide-gray-100">
+          {PROFILS.map((p) => {
+            const initials = p.nom.split(' ').map(w => w[0]).join('');
+            return (
+              <div
+                key={p.nom}
+                className="flex items-center gap-5 py-5 px-3 -mx-3 hover:bg-[#F6F3EF] transition-colors rounded"
+              >
+                {/* Avatar */}
+                <div className={cn(
+                  'w-12 h-12 rounded-full flex items-center justify-center font-display font-black text-base shrink-0',
+                  getInitialStyle(p.nom),
+                )}>
+                  {initials}
+                </div>
+
+                {/* Name + role */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-semibold text-[15px] text-jet">{p.nom}</span>
+                    {p.badge === 'cert' && (
+                      <span className="text-[10px] font-mono tracking-[0.1em] uppercase text-orange border border-orange/30 px-2 py-0.5 rounded-full">
+                        Certifié
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[13px] text-gray-500 mt-0.5">{p.role}</div>
+                </div>
+
+                {/* Tags — desktop */}
+                <div className="hidden md:flex items-center gap-1.5 flex-wrap max-w-[200px]">
+                  {p.tags.slice(0, 2).map((t) => (
+                    <span key={t} className="text-[11px] font-mono text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Dispo */}
+                <div className="hidden lg:block text-[13px] text-gray-400 shrink-0 min-w-[90px] text-right">
+                  {p.dispo}
+                </div>
+
+                {/* Price */}
+                <div className="font-mono font-bold text-[15px] text-jet shrink-0 min-w-[80px] text-right">
+                  {p.prix}
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </Section>
+      </section>
 
       {/* ── OFFRES ── */}
-      <Section size="md">
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <div className="text-xs font-bold text-orange tracking-[0.12em] uppercase mb-1">Offres publiées</div>
-            <h2 className="font-display font-black text-2xl text-jet">CDI, CDD et Freelance IA</h2>
-          </div>
-          <span className="text-sm font-semibold text-orange inline-flex items-center gap-1 cursor-pointer shrink-0 hover:text-orange-dark transition-colors">
-            Toutes les offres
-            <ArrowRight className="w-4 h-4" />
-          </span>
-        </div>
-        <div className="flex flex-col gap-3">
-          {JOBS.map((job) => (
-            <div
-              key={job.title}
-              className="bg-white border border-gray-100 rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
-            >
-              <div className={cn('w-12 h-12 rounded-xl flex items-center justify-center font-display font-black text-sm shrink-0', job.color)}>
-                {job.logo}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-jet text-sm mb-1">{job.title}</div>
-                <div className="text-xs text-gray-400 mb-2">
-                  {job.company} · <span className="font-semibold text-orange">Profil évalué requis</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500 bg-gray-50 border border-gray-100 rounded-full px-2.5 py-0.5">
-                    <MapPin className="w-2.5 h-2.5" />{job.loc}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500 bg-gray-50 border border-gray-100 rounded-full px-2.5 py-0.5">
-                    <Briefcase className="w-2.5 h-2.5" />{job.contrat}
-                  </span>
-                  <span className="text-xs font-semibold text-orange bg-orange/5 border border-orange/15 rounded-full px-2.5 py-0.5">
-                    {job.salary}
-                  </span>
-                </div>
-              </div>
-              <div className="flex flex-col items-end gap-2 shrink-0">
-                <span className="text-xs text-gray-400">
-                  il y a {job.daysAgo} jour{job.daysAgo > 1 ? 's' : ''}
-                </span>
-                <Button variant="secondary" size="sm" asChild>
-                  <Link href="/recruteur">Voir l&apos;offre</Link>
-                </Button>
-              </div>
+      <section className="bg-[#F6F3EF]">
+        <div className="max-w-site mx-auto px-6 py-24">
+          <div className="flex items-end justify-between mb-12">
+            <div>
+              <p className="font-mono text-xs tracking-[0.14em] uppercase text-orange mb-3">Offres publiées</p>
+              <h2 className="font-display font-black text-[clamp(24px,3vw,36px)] tracking-[-0.03em] text-jet leading-tight">
+                CDI, CDD et Freelance IA
+              </h2>
             </div>
-          ))}
-        </div>
-      </Section>
+            <Link
+              href="/talents"
+              className="text-sm font-semibold text-orange hover:text-orange-dark transition-colors inline-flex items-center gap-1 shrink-0"
+            >
+              Toutes les offres
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
 
-      {/* ── FORMATION CTA ── */}
-      <section className="max-w-site mx-auto px-6 mt-24 mb-16">
-        <div className="relative bg-jet rounded-3xl overflow-hidden px-8 md:px-14 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="absolute inset-0 bg-hero-radial opacity-30" />
-          <div className="relative z-10">
-            <h2 className="font-display font-black text-3xl text-white mb-2">Formez-vous avec Déclic IA</h2>
-            <p className="text-white/50 text-sm">
-              Certification reconnue par l&apos;État · Éligible CPF · Prochaine session à Paris
+          <div className="flex flex-col divide-y divide-gray-200">
+            {JOBS.map((job) => (
+              <div
+                key={job.title}
+                className="flex items-center gap-5 py-6 first:pt-0 last:pb-0"
+              >
+                {/* Initials */}
+                <div className="w-12 h-12 rounded-full bg-jet text-white flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                  {job.initials}
+                </div>
+
+                {/* Title */}
+                <div className="flex-1 min-w-0">
+                  <div className="font-semibold text-[15px] text-jet mb-0.5">{job.title}</div>
+                  <div className="text-[13px] text-gray-500">{job.company}</div>
+                </div>
+
+                {/* Meta — desktop */}
+                <div className="hidden md:flex items-center gap-4">
+                  <span className="inline-flex items-center gap-1.5 text-[12px] text-gray-500">
+                    <MapPin className="w-3 h-3" />{job.loc}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[12px] text-gray-500">
+                    <Briefcase className="w-3 h-3" />{job.contrat}
+                  </span>
+                </div>
+
+                {/* Salary */}
+                <div className="font-mono font-bold text-[14px] text-jet shrink-0 hidden lg:block">
+                  {job.salary}
+                </div>
+
+                {/* Days ago */}
+                <div className="text-[12px] text-gray-400 shrink-0">
+                  {job.daysAgo}j
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FORMATION ── */}
+      <section className="bg-jet">
+        <div className="max-w-site mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="font-mono text-xs tracking-[0.14em] uppercase text-orange mb-4">Formation</p>
+            <h2 className="font-display font-black text-[clamp(28px,4vw,44px)] tracking-[-0.03em] text-white leading-tight mb-4">
+              Formez-vous avec<br />Déclic IA
+            </h2>
+            <p className="text-[15px] text-white/40 leading-[1.65]">
+              Certification reconnue par l'État · Éligible CPF · Prochaine session à Paris
             </p>
           </div>
-          <Button variant="primary" size="lg" asChild className="relative z-10 shrink-0">
-            <Link href="/formation">
-              Voir les formations
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </Link>
+          <div className="flex md:justify-end">
+            <Button variant="primary" size="lg" asChild>
+              <Link href="/formation">
+                Voir les formations
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FINAL CTA ── */}
+      <section className="bg-[#F6F3EF]">
+        <div className="max-w-site mx-auto px-6 py-24 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <h2 className="font-display font-black text-[clamp(24px,3.5vw,40px)] tracking-[-0.03em] text-jet leading-tight max-w-lg">
+            Votre prochain recrutement IA commence maintenant.
+          </h2>
+          <Button variant="primary" size="lg" asChild className="shrink-0">
+            <Link href="/contact">Démarrer</Link>
           </Button>
         </div>
       </section>

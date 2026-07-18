@@ -20,6 +20,7 @@ const config: Config = {
     fontFamily: {
       sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
       display: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
+      mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
     },
     fontSize: typography.fontSize,
     fontWeight: typography.fontWeight,

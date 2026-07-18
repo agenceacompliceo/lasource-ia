@@ -10,7 +10,9 @@ export default function Header() {
   const pathname = usePathname();
   const [ddOpen, setDdOpen] = useState(false);
   const [ssShow, setSsShow] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
+  const isHome = pathname === '/';
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
@@ -21,8 +23,9 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== '/') { setSsShow(false); return; }
+    if (!isHome) { setSsShow(false); setScrolled(false); return; }
     const update = () => {
+      setScrolled(window.scrollY > 60);
       const el = document.getElementById('mainsb');
       if (!el) return;
       setSsShow(el.getBoundingClientRect().bottom < 90);
@@ -30,12 +33,19 @@ export default function Header() {
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
-  }, [pathname]);
+  }, [pathname, isHome]);
 
   const go = (href: string) => { setDdOpen(false); router.push(href); };
 
+  const dark = isHome && !scrolled;
+
   return (
-    <header id="hdr" className="fixed top-0 left-0 right-0 z-[200] bg-white border-b border-gray-100 shadow-sm">
+    <header id="hdr" className={cn(
+      'fixed top-0 left-0 right-0 z-[200] transition-all duration-300',
+      dark
+        ? 'bg-transparent border-b border-transparent'
+        : 'bg-white border-b border-gray-100 shadow-sm',
+    )}>
       <div className="max-w-site mx-auto px-5 h-[68px] flex items-center gap-2">
         {/* Logo */}
         <button
@@ -45,7 +55,7 @@ export default function Header() {
           <div className="w-7 h-7 rounded-lg bg-orange flex items-center justify-center text-white font-display font-black text-sm shadow-orange">
             L
           </div>
-          <span className="font-display font-black text-jet text-[17px] leading-none">
+          <span className={cn('font-display font-black text-[17px] leading-none', dark ? 'text-white' : 'text-jet')}>
             La Source<span className="text-orange"> IA</span>
           </span>
         </button>
@@ -54,7 +64,7 @@ export default function Header() {
         <nav className="hidden md:flex items-center flex-1 gap-0.5">
           <button
             onClick={() => go('/talents')}
-            className="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-jet transition-colors"
+            className={cn('px-3 py-2 rounded-lg text-sm font-medium transition-colors', dark ? 'text-white/80 hover:bg-white/10 hover:text-white' : 'text-gray-600 hover:bg-gray-50 hover:text-jet')}
           >
             Trouver un talent
           </button>
@@ -63,7 +73,7 @@ export default function Header() {
           <div ref={ddRef} className="relative">
             <button
               onClick={(e) => { e.stopPropagation(); setDdOpen(o => !o); }}
-              className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-jet transition-colors"
+              className={cn('flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors', dark ? 'text-white/80 hover:bg-white/10 hover:text-white' : 'text-gray-600 hover:bg-gray-50 hover:text-jet')}
             >
               Accès recruteur
               <ChevronDown className={cn('w-3 h-3 transition-transform duration-200', ddOpen && 'rotate-180')} />
@@ -100,13 +110,13 @@ export default function Header() {
 
           <button
             onClick={() => go('/candidat')}
-            className="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-jet transition-colors"
+            className={cn('px-3 py-2 rounded-lg text-sm font-medium transition-colors', dark ? 'text-white/80 hover:bg-white/10 hover:text-white' : 'text-gray-600 hover:bg-gray-50 hover:text-jet')}
           >
             Espace candidat
           </button>
           <button
             onClick={() => go('/formation')}
-            className="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-jet transition-colors"
+            className={cn('px-3 py-2 rounded-lg text-sm font-medium transition-colors', dark ? 'text-white/80 hover:bg-white/10 hover:text-white' : 'text-gray-600 hover:bg-gray-50 hover:text-jet')}
           >
             Formation Déclic IA
           </button>
@@ -140,7 +150,12 @@ export default function Header() {
 
         {/* Right buttons */}
         <div className="flex items-center gap-2 ml-auto shrink-0">
-          <Button variant="ghost" size="sm" onClick={() => go('/candidat')} className="hidden sm:inline-flex">
+          <Button
+            variant={dark ? 'ghost-light' : 'ghost'}
+            size="sm"
+            onClick={() => go('/candidat')}
+            className="hidden sm:inline-flex"
+          >
             Mon espace
           </Button>
           <Button variant="primary" size="sm" onClick={() => go('/recruteur')}>
