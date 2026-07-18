@@ -1,41 +1,89 @@
 import ContactForm from '@/components/ContactForm';
+import { Zap, Users, Star, Phone } from 'lucide-react';
+
+export const metadata = {
+  title: 'Contact — La Source IA',
+  description: 'Parlez à un conseiller spécialisé. Premiers profils IA sous 48h.',
+};
+
+const STATS = [
+  { icon: Zap, value: '48h', label: 'Délai avant les premiers profils' },
+  { icon: Users, value: '850+', label: 'Talents IA validés disponibles' },
+  { icon: Star, value: '94%', label: 'Taux de satisfaction recruteur' },
+];
 
 export default function ContactPage() {
   return (
-    <div className="page active" id="p-contact-rec">
-      <div className="contact-page">
-        <div className="dark-hero">
-          <div className="dark-hero-g"></div><div className="dark-hero-o"></div>
-          <div className="dark-hero-in">
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'rgba(122,166,179,.8)', marginBottom: 12 }}>Accès recruteur · La Source IA</div>
-            <h1>Parlons de votre <em>besoin IA.</em></h1>
-            <p>Un conseiller spécialisé vous rappelle sous 24h avec une sélection de profils correspondant exactement à ce que vous cherchez.</p>
-          </div>
+    <div className="pt-[68px]">
+      {/* Hero */}
+      <div className="relative bg-jet overflow-hidden">
+        <div className="absolute inset-0 bg-hero-radial opacity-40 pointer-events-none" />
+        <div className="absolute inset-0 bg-hero-radial-2 opacity-30 pointer-events-none" />
+        <div className="relative z-10 max-w-site mx-auto px-5 py-20 text-center">
+          <p className="text-[11px] font-bold tracking-[.12em] uppercase text-moonstone/80 mb-4">
+            Accès recruteur · La Source IA
+          </p>
+          <h1 className="font-display font-black text-white text-[clamp(32px,4vw,52px)] leading-[1.05] tracking-tight mb-5">
+            Parlons de votre{' '}
+            <em className="not-italic bg-orange-text bg-clip-text text-transparent">besoin IA.</em>
+          </h1>
+          <p className="text-white/55 text-lg max-w-md mx-auto leading-relaxed">
+            Un conseiller spécialisé vous rappelle sous 24h avec une sélection de profils
+            correspondant exactement à ce que vous cherchez.
+          </p>
         </div>
-        <div className="contact-body">
-          <div className="contact-card">
-            <ContactForm />
-          </div>
-          <div className="contact-aside">
-            <div className="aside-card">
-              <div className="aside-title">Préférez nous appeler ?</div>
-              <div className="tel-block">
-                <div className="tel-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.22 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.64a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg></div>
-                <div><div className="tel-lbl">Disponible lun-ven 9h-18h</div><div className="tel-num">+33 1 XX XX XX XX</div></div>
+      </div>
+
+      {/* Body */}
+      <div className="max-w-site mx-auto px-5 py-16 grid md:grid-cols-[1fr_360px] gap-10 items-start">
+        {/* Form card */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+          <ContactForm />
+        </div>
+
+        {/* Aside */}
+        <div className="space-y-4">
+          {/* Phone */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-6">
+            <p className="font-semibold text-sm text-jet mb-4">Préférez nous appeler ?</p>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-orange/10 flex items-center justify-center text-orange shrink-0">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-xs text-gray-400">Disponible lun-ven 9h-18h</div>
+                <div className="font-display font-black text-jet text-lg">+33 1 XX XX XX XX</div>
               </div>
             </div>
-            <div className="aside-card">
-              <div className="aside-title">En quelques chiffres</div>
-              <div className="aside-stat"><div className="aside-stat-ico">⚡</div><div><div className="aside-stat-v">48h</div><div className="aside-stat-l">Délai avant les premiers profils</div></div></div>
-              <div className="aside-stat"><div className="aside-stat-ico">👥</div><div><div className="aside-stat-v">850+</div><div className="aside-stat-l">Talents IA validés disponibles</div></div></div>
-              <div className="aside-stat"><div className="aside-stat-ico">⭐</div><div><div className="aside-stat-v">94%</div><div className="aside-stat-l">Taux de satisfaction recruteur</div></div></div>
+          </div>
+
+          {/* Stats */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-6">
+            <p className="font-semibold text-sm text-jet mb-4">En quelques chiffres</p>
+            <div className="space-y-4">
+              {STATS.map(({ icon: Icon, value, label }) => (
+                <div key={value} className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-orange/8 flex items-center justify-center text-orange shrink-0">
+                    <Icon className="w-4.5 h-4.5" />
+                  </div>
+                  <div>
+                    <div className="font-display font-black text-orange text-xl leading-none">{value}</div>
+                    <div className="text-xs text-gray-400 mt-0.5">{label}</div>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="aside-card">
-              <div className="aside-title">Ce qu&apos;ils disent</div>
-              <div className="aside-testi">&quot;En 48h j&apos;avais 4 Prompt Engineers de très haut niveau. Nos RH auraient mis 3 semaines. La différence est flagrante.&quot;</div>
-              <div className="aside-testi-name">Antoine M.</div>
-              <div className="aside-testi-role">DRH · Startup SaaS</div>
-            </div>
+          </div>
+
+          {/* Testimonial */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-6">
+            <p className="font-semibold text-sm text-jet mb-3">Ce qu&apos;ils disent</p>
+            <blockquote className="text-sm text-gray-500 leading-relaxed italic mb-3">
+              &ldquo;En 48h j&apos;avais 4 Prompt Engineers de très haut niveau. Nos RH auraient mis 3 semaines.
+              La différence est flagrante.&rdquo;
+            </blockquote>
+            <div className="text-sm font-semibold text-jet">Antoine M.</div>
+            <div className="text-xs text-gray-400">DRH · Startup SaaS</div>
           </div>
         </div>
       </div>

@@ -2,12 +2,15 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { lsiaPushLead } from '@/components/lsia';
+import { Button } from '@/components/ui/button';
+import { CheckCircle2, Phone } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-// Formulaire « Parler à un conseiller » — envoi Web3Forms + pont CRM, identique à la référence.
-// ⚠️ Access key inchangée.
 const ACCESS_KEY = '9bcacb51-7f58-4c59-8a23-c9acd3b0a4e6';
-
 const CONTRATS = ['CDI', 'CDD', 'Freelance', 'Peu importe'];
+
+const inputCls = 'w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm text-jet placeholder-gray-400 focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange/10 transition-colors bg-white';
+const labelCls = 'block text-xs font-semibold text-jet mb-1.5';
 
 export default function ContactForm() {
   const router = useRouter();
@@ -56,45 +59,110 @@ export default function ContactForm() {
 
   if (done) {
     return (
-      <div className="suc-box" id="contact-suc" style={{ display: 'block' }}>
-        <div className="suc-ico">✅</div>
-        <h3>Demande reçue !</h3>
-        <p>Un conseiller La Source IA vous contacte sous 24h avec les premiers profils correspondant à votre besoin.</p>
-        <button className="btn btn-dark" onClick={() => router.push('/talents')} style={{ margin: '20px auto 0', display: 'flex' }}>Voir les talents →</button>
+      <div className="flex flex-col items-center text-center py-12 px-6">
+        <div className="w-16 h-16 rounded-2xl bg-orange/10 flex items-center justify-center mb-5 text-orange">
+          <CheckCircle2 className="w-8 h-8" />
+        </div>
+        <h3 className="font-display font-black text-2xl text-jet mb-3">Demande reçue !</h3>
+        <p className="text-sm text-gray-400 max-w-sm leading-relaxed mb-6">
+          Un conseiller La Source IA vous contacte sous 24h avec les premiers profils correspondant à votre besoin.
+        </p>
+        <Button variant="dark" size="md" onClick={() => router.push('/talents')}>
+          Voir les talents
+        </Button>
       </div>
     );
   }
 
   return (
-    <div id="contact-form-content">
-      <div className="contact-title">Décrivez votre besoin</div>
-      <div className="contact-sub">Notre équipe prend en charge votre recherche de A à Z.</div>
-      <div className="contact-grid">
-        <div className="fg"><label className="flbl">Prénom</label><input className="finp" type="text" placeholder="Jean" value={prenom} onChange={(e) => setPrenom(e.target.value)} /></div>
-        <div className="fg"><label className="flbl">Nom</label><input className="finp" type="text" placeholder="Dupont" value={nom} onChange={(e) => setNom(e.target.value)} /></div>
-        <div className="fg cfull"><label className="flbl">Email professionnel</label><input className="finp" type="email" placeholder="jean@entreprise.fr" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
-        <div className="fg"><label className="flbl">Téléphone</label><input className="finp" type="tel" placeholder="+33 6 XX XX XX XX" value={tel} onChange={(e) => setTel(e.target.value)} /></div>
-        <div className="fg"><label className="flbl">Entreprise</label><input className="finp" type="text" placeholder="Votre entreprise" value={ent} onChange={(e) => setEnt(e.target.value)} /></div>
-        <div className="fg cfull"><label className="flbl">Type de profil recherché</label>
-          <select className="fsel" value={profil} onChange={(e) => setProfil(e.target.value)}>
-            <option value="">Sélectionnez</option><option>Prompt Engineer</option><option>AI Content Manager</option><option>AI Automation Specialist</option><option>Data Analyst IA</option><option>AI Product Manager</option><option>LLM / ML Engineer</option><option>Autre profil IA</option>
+    <div>
+      <h2 className="font-display font-black text-2xl text-jet mb-1">Décrivez votre besoin</h2>
+      <p className="text-sm text-gray-400 mb-6">Notre équipe prend en charge votre recherche de A à Z.</p>
+
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <label className={labelCls}>Prénom</label>
+          <input className={inputCls} type="text" placeholder="Jean" value={prenom} onChange={(e) => setPrenom(e.target.value)} />
+        </div>
+        <div>
+          <label className={labelCls}>Nom</label>
+          <input className={inputCls} type="text" placeholder="Dupont" value={nom} onChange={(e) => setNom(e.target.value)} />
+        </div>
+        <div className="col-span-2">
+          <label className={labelCls}>Email professionnel</label>
+          <input className={inputCls} type="email" placeholder="jean@entreprise.fr" value={email} onChange={(e) => setEmail(e.target.value)} />
+        </div>
+        <div>
+          <label className={labelCls}>Téléphone</label>
+          <input className={inputCls} type="tel" placeholder="+33 6 XX XX XX XX" value={tel} onChange={(e) => setTel(e.target.value)} />
+        </div>
+        <div>
+          <label className={labelCls}>Entreprise</label>
+          <input className={inputCls} type="text" placeholder="Votre entreprise" value={ent} onChange={(e) => setEnt(e.target.value)} />
+        </div>
+        <div className="col-span-2">
+          <label className={labelCls}>Type de profil recherché</label>
+          <select
+            className={cn(inputCls, 'cursor-pointer')}
+            value={profil}
+            onChange={(e) => setProfil(e.target.value)}
+          >
+            <option value="">Sélectionnez</option>
+            <option>Prompt Engineer</option>
+            <option>AI Content Manager</option>
+            <option>AI Automation Specialist</option>
+            <option>Data Analyst IA</option>
+            <option>AI Product Manager</option>
+            <option>LLM / ML Engineer</option>
+            <option>Autre profil IA</option>
           </select>
         </div>
-        <div className="fg cfull"><label className="flbl">Type de contrat</label>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="col-span-2">
+          <label className={labelCls}>Type de contrat</label>
+          <div className="flex flex-wrap gap-2">
             {CONTRATS.map((c) => (
-              <label key={c} className={`aropt${ct === c ? ' on' : ''}`} onClick={() => setCt(c)}>
-                <input type="radio" name="ct2" checked={ct === c} readOnly />{c}
-              </label>
+              <button
+                key={c}
+                type="button"
+                onClick={() => setCt(c)}
+                className={cn(
+                  'px-4 py-2 rounded-full text-xs font-semibold border transition-all',
+                  ct === c
+                    ? 'bg-orange text-white border-orange'
+                    : 'bg-white text-gray-500 border-gray-200 hover:border-orange/40 hover:text-orange'
+                )}
+              >
+                {c}
+              </button>
             ))}
           </div>
         </div>
-        <div className="fg cfull"><label className="flbl">Dites-nous en plus</label><textarea className="ftxt" placeholder="Contexte du besoin, compétences clés, délai souhaité, budget indicatif…" value={msg} onChange={(e) => setMsg(e.target.value)} /></div>
+        <div className="col-span-2">
+          <label className={labelCls}>Dites-nous en plus</label>
+          <textarea
+            className={cn(inputCls, 'resize-none h-28')}
+            placeholder="Contexte du besoin, compétences clés, délai souhaité, budget indicatif…"
+            value={msg}
+            onChange={(e) => setMsg(e.target.value)}
+          />
+        </div>
       </div>
-      <button className="contact-submit" onClick={submit} disabled={sending}>
-        {sending ? 'Envoi…' : 'Envoyer ma demande — on vous rappelle sous 24h →'}
-      </button>
-      {error && <p id="contact-err" style={{ color: '#c0392b', fontSize: 13, marginTop: 10, textAlign: 'center' }}>{error}</p>}
+
+      <Button
+        variant="primary"
+        size="lg"
+        className="w-full mt-6"
+        onClick={submit}
+        disabled={sending}
+      >
+        {sending ? 'Envoi…' : 'Envoyer ma demande — on vous rappelle sous 24h'}
+      </Button>
+      {error && <p className="text-rose text-xs text-center mt-3">{error}</p>}
+
+      <div className="flex items-center gap-2.5 mt-4 justify-center">
+        <Phone className="w-3.5 h-3.5 text-orange" />
+        <span className="text-xs text-gray-400">Ou appelez-nous : <span className="font-semibold text-jet">+33 1 XX XX XX XX</span></span>
+      </div>
     </div>
   );
 }
