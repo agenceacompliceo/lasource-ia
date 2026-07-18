@@ -97,7 +97,7 @@ export default function RecruteurPage() {
 
   if (view === 'login') {
     return (
-      <div className="pt-[68px] min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="pt-[68px] min-h-screen bg-[#F6F3EF] flex items-center justify-center px-4">
         <div className="w-full max-w-sm bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
           <div className="flex items-center gap-2.5 mb-7">
             <div className="w-8 h-8 rounded-lg bg-orange flex items-center justify-center text-white font-display font-black text-sm">L</div>
@@ -193,7 +193,7 @@ export default function RecruteurPage() {
   );
 
   return (
-    <div className="pt-[68px] min-h-screen bg-gray-50 flex">
+    <div className="pt-[68px] min-h-screen bg-[#F6F3EF] flex">
       {/* Sidebar */}
       <aside className="hidden md:flex flex-col w-56 shrink-0 bg-white border-r border-gray-100 fixed left-0 top-[68px] bottom-0 z-20 p-4">
         <div className="mb-6">
@@ -398,7 +398,7 @@ export default function RecruteurPage() {
                   </div>
                   <div className="space-y-2">
                     {cards.map(({ name, role, cert }) => (
-                      <div key={name} className="bg-gray-50 rounded-xl p-3">
+                      <div key={name} className="bg-[#F6F3EF] rounded-xl p-3">
                         <div className="text-sm font-semibold text-jet">{name}</div>
                         <div className="text-xs text-gray-400 mt-0.5">{role}</div>
                         <span className={cn(

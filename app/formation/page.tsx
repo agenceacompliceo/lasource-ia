@@ -91,22 +91,20 @@ export default function FormationPage() {
   return (
     <div className="pt-[68px]">
       {/* Hero */}
-      <div className="relative bg-jet overflow-hidden">
-        <div className="absolute inset-0 bg-hero-radial opacity-40 pointer-events-none" />
-        <div className="absolute inset-0 bg-hero-radial-2 opacity-30 pointer-events-none" />
-        <div className="relative z-10 max-w-site mx-auto px-5 py-20 text-center">
+      <div className="bg-jet">
+        <div className="max-w-site mx-auto px-5 py-20">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-moonstone/30 bg-moonstone/10 text-moonstone text-xs font-semibold mb-6">
             <ShieldCheck className="w-3.5 h-3.5" />
             En partenariat avec Déclic IA · Certification RNCP
           </div>
-          <h1 className="font-display font-black text-white text-[clamp(32px,4vw,56px)] leading-[1.05] tracking-tight mb-5">
+          <h1 className="font-display font-black text-white text-[clamp(36px,4.5vw,60px)] leading-[1.05] tracking-tight mb-5 max-w-2xl">
             Devenez expert IA{' '}
             <em className="not-italic bg-orange-text bg-clip-text text-transparent">certifié.</em>
           </h1>
-          <p className="text-white/55 text-lg max-w-lg mx-auto leading-relaxed mb-8">
+          <p className="text-white/55 text-base max-w-lg leading-relaxed mb-8">
             Trois parcours intensifs pour maîtriser l&apos;IA en 4 à 6 semaines. Financement CPF possible. Accès immédiat au réseau La Source IA.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button variant="primary" size="lg" asChild>
               <a href="#formations">Voir les formations</a>
             </Button>
@@ -119,15 +117,15 @@ export default function FormationPage() {
 
       {/* Pourquoi */}
       <div className="max-w-site mx-auto px-5 py-20">
-        <div className="text-center mb-12">
+        <div className="mb-12">
           <p className="text-[11px] font-bold tracking-[.12em] uppercase text-orange mb-3">Pourquoi nous choisir</p>
           <h2 className="font-display font-black text-jet text-[clamp(26px,3vw,40px)] leading-tight tracking-tight">
             La formation IA qui fait la différence
           </h2>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {WHY_CARDS.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <div key={title} className="bg-[#F6F3EF] rounded-xl p-6">
               <div className="w-10 h-10 rounded-xl bg-orange/10 flex items-center justify-center text-orange mb-4">
                 <Icon className="w-5 h-5" />
               </div>
@@ -139,16 +137,16 @@ export default function FormationPage() {
       </div>
 
       {/* Pour qui */}
-      <div className="bg-gray-50 py-20">
+      <div className="bg-[#F6F3EF] py-20">
         <div className="max-w-site mx-auto px-5">
-          <div className="text-center mb-12">
+          <div className="mb-12">
             <p className="text-[11px] font-bold tracking-[.12em] uppercase text-orange mb-3">Pour qui</p>
             <h2 className="font-display font-black text-jet text-[clamp(26px,3vw,40px)] leading-tight tracking-tight">
               Particuliers et entreprises
             </h2>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
+            <div className="bg-white border border-gray-100 rounded-xl p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-orange/10 flex items-center justify-center text-orange">
                   <Target className="w-5 h-5" />
@@ -170,7 +168,7 @@ export default function FormationPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
+            <div className="bg-white border border-gray-100 rounded-xl p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-moonstone/10 flex items-center justify-center text-moonstone">
                   <Building2 className="w-5 h-5" />
@@ -197,12 +195,12 @@ export default function FormationPage() {
 
       {/* Formations grid */}
       <div id="formations" className="max-w-site mx-auto px-5 py-20">
-        <div className="text-center mb-12">
+        <div className="mb-12">
           <p className="text-[11px] font-bold tracking-[.12em] uppercase text-orange mb-3">Nos parcours</p>
           <h2 className="font-display font-black text-jet text-[clamp(26px,3vw,40px)] leading-tight tracking-tight">
             Trois spécialisations IA
           </h2>
-          <p className="text-gray-400 text-base mt-3 max-w-lg mx-auto leading-relaxed">
+          <p className="text-gray-400 text-base mt-3 max-w-lg leading-relaxed">
             Des programmes intensifs construits avec des praticiens, calibrés sur les besoins réels du marché.
           </p>
         </div>
@@ -224,9 +222,9 @@ export default function FormationPage() {
       </div>
 
       {/* Financement */}
-      <div className="bg-gray-50 py-20">
+      <div className="bg-[#F6F3EF] py-20">
         <div className="max-w-site mx-auto px-5">
-          <div className="text-center mb-12">
+          <div className="mb-12">
             <p className="text-[11px] font-bold tracking-[.12em] uppercase text-orange mb-3">Financement</p>
             <h2 className="font-display font-black text-jet text-[clamp(26px,3vw,40px)] leading-tight tracking-tight">
               Plusieurs options disponibles
@@ -234,8 +232,8 @@ export default function FormationPage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {FIN_CARDS.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm text-center">
-                <div className="w-10 h-10 rounded-xl bg-orange/10 flex items-center justify-center text-orange mx-auto mb-4">
+              <div key={title} className="bg-white border border-gray-100 rounded-xl p-6">
+                <div className="w-10 h-10 rounded-xl bg-orange/10 flex items-center justify-center text-orange mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="font-display font-black text-jet text-base mb-2">{title}</h3>
@@ -243,7 +241,7 @@ export default function FormationPage() {
               </div>
             ))}
           </div>
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="text-xs text-gray-400 mt-6">
             Éligibilité CPF vérifiée au cas par cas selon votre profil.{' '}
             <Link href="/contact" className="text-orange underline underline-offset-2 hover:text-orange-dark transition-colors">
               Contactez-nous pour un bilan personnalisé.
@@ -252,33 +250,29 @@ export default function FormationPage() {
         </div>
       </div>
 
-      {/* CTA banner */}
-      <div className="max-w-site mx-auto px-5 py-16">
-        <div className="relative bg-jet rounded-3xl overflow-hidden px-8 py-14 text-center">
-          <div className="absolute inset-0 bg-hero-radial opacity-30 pointer-events-none" />
-          <div className="absolute inset-0 bg-hero-radial-2 opacity-20 pointer-events-none" />
-          <div className="relative z-10">
-            <p className="text-[11px] font-bold tracking-[.12em] uppercase text-moonstone/80 mb-4">
-              Prêt à vous lancer ?
-            </p>
-            <h2 className="font-display font-black text-white text-[clamp(24px,3vw,40px)] leading-tight tracking-tight mb-4">
-              Votre carrière IA commence{' '}
-              <em className="not-italic bg-orange-text bg-clip-text text-transparent">maintenant.</em>
-            </h2>
-            <p className="text-white/55 text-base max-w-md mx-auto leading-relaxed mb-8">
-              Un conseiller pédagogique vous guide vers le bon parcours et vérifie votre éligibilité au financement.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button variant="primary" size="lg" asChild>
-                <Link href="/contact">
-                  Parler à un conseiller
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
-              <Button variant="ghost-light" size="lg" asChild>
-                <a href="#formations">Voir les formations</a>
-              </Button>
-            </div>
+      {/* CTA */}
+      <div className="bg-jet">
+        <div className="max-w-site mx-auto px-5 py-20 text-center">
+          <p className="text-[11px] font-bold tracking-[.12em] uppercase text-moonstone/80 mb-4">
+            Prêt à vous lancer ?
+          </p>
+          <h2 className="font-display font-black text-white text-[clamp(28px,3.5vw,48px)] leading-tight tracking-tight mb-4 max-w-xl mx-auto">
+            Votre carrière IA commence{' '}
+            <em className="not-italic bg-orange-text bg-clip-text text-transparent">maintenant.</em>
+          </h2>
+          <p className="text-white/55 text-base max-w-md mx-auto leading-relaxed mb-8">
+            Un conseiller pédagogique vous guide vers le bon parcours et vérifie votre éligibilité au financement.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button variant="primary" size="lg" asChild>
+              <Link href="/contact">
+                Parler à un conseiller
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Button>
+            <Button variant="ghost-light" size="lg" asChild>
+              <a href="#formations">Voir les formations</a>
+            </Button>
           </div>
         </div>
       </div>

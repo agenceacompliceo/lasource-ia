@@ -36,7 +36,7 @@ export default function TalentsPage() {
   const [tjm, setTjm] = useState(600);
 
   return (
-    <div className="pt-[68px] min-h-screen bg-gray-50">
+    <div className="pt-[68px] min-h-screen bg-[#F6F3EF]">
       {/* Sticky search bar */}
       <div className="sticky top-[68px] z-30 bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-site mx-auto px-5 py-3 flex flex-col sm:flex-row gap-3">
